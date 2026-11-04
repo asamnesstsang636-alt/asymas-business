@@ -49,7 +49,21 @@ def get_table_columns(table_name):
         return []
     except:
         return []
-
+def generer_excel_pro(df, titre, total_revenu, total_depense, solde):
+    output = io.BytesIO()
+    with pd.ExcelWriter(output, engine='openpyxl') as writer:
+        df.to_excel(writer, index=False, sheet_name="Details", startrow=2)
+        ws = writer.sheets["Details"]
+        ws.cell(row=1, column=1, value=titre).font = Font(bold=True, size=14)
+        last_row = len(df) + 5
+        ws.cell(row=last_row, column=1, value="TOTAL REVENU").font = Font(bold=True)
+        ws.cell(row=last_row, column=2, value=total_revenu)
+        ws.cell(row=last_row+1, column=1, value="TOTAL DEPENSE").font = Font(bold=True)
+        ws.cell(row=last_row+1, column=2, value=total_depense)
+        ws.cell(row=last_row+2, column=1, value="SOLDE FINAL").font = Font(bold=True)
+        ws.cell(row=last_row+2, column=2, value=solde)
+    output.seek(0)
+    return output.getvalue()
 @st.cache_data(ttl=10)
 def load_passwords():
     try:
