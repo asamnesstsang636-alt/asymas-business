@@ -1401,7 +1401,7 @@ from io import BytesIO
 # ===== FONCTION PDF =====
 def generer_pdf_facture_ucad(numero, client, localisation, telephone,
                              prestations, devise, modes_paiement,
-                             ing_nom="SAMY TSANGYA", ing_tel="+256766515428",
+                             ing_nom="SAMY TSANGYA", ing_tel="+256787721972",
                              email="asamnesstsang636@gmail.com",
                              adresse="Beni, Nord-Kivu, RDC"):
     pdf = FPDF()
@@ -1644,7 +1644,7 @@ from io import BytesIO
 # ===== FONCTION GENERATION PDF =====
 def generer_pdf_devis_consulting(numero, type_devis, client, titre, parcelle, localisation,
                                  sections, devise, telephone, main_oeuvre,
-                                 ing_nom="SAMY TSANGYA", ing_tel="+256766515428",
+                                 ing_nom="SAMY TSANGYA", ing_tel="+256787721972",
                                  email="asamnesstsang636@gmail.com", adresse="Beni, Nord-Kivu, RDC"):
     pdf = FPDF()
     pdf.add_page()
