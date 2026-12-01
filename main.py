@@ -1975,7 +1975,8 @@ if "📋 Devis" in tab_map:
                             pdf_bytes = generer_pdf_devis_consulting(numero_devis, "Industriel", client_devis_ind, titre_devis_ind, parcelle_devis_ind, localisation_devis_ind, st.session_state.devis_sections_ind, devise_devis_ind, tel_client_devis_ind, main_oeuvre_ind, ing_nom_ind, ing_tel_ind)
                             st.session_state.pdf_devis_ind = pdf_bytes; st.session_state.num_devis_ind = numero_devis; st.rerun()
                         else: st.error("Client et Titre requis")
-                else: st.info("🔒 Vous n'avez pas la permission de créer des devis industriels")
+                else: 
+                    st.info("🔒 Vous n'avez pas la permission de créer des devis industriels")
                 col_btn1, col_btn2 = st.columns(2)
                 with col_btn1:
                     if 'pdf_devis_ind' in st.session_state and st.session_state.pdf_devis_ind and peut_dl_ind:
@@ -2041,7 +2042,7 @@ if "📋 Devis" in tab_map:
                                 supabase.table('devis').insert(data_devis).execute(); st.success(f"✅ Devis enregistré : {numero_devis}")
                             except Exception as e: st.warning(f"Supabase a échoué, mais PDF continue: {e}")
                             pdf_bytes = generer_pdf_devis_consulting(numero_devis, "Bâtiment", client_devis_bat, st.session_state.devis_bat_titre, parcelle_devis_bat, localisation_devis_bat, st.session_state.devis_bat_sections, devise_devis_bat, tel_client_devis_bat, st.session_state.devis_bat_main_oeuvre, ing_nom_bat, ing_tel_bat)
-                            st.session_state.pdf_devis_bat = pdf_bytes; st.session_state.num_devis_bat = numero_devis; st.rerun()
+                            
                         else: st.error("Client et Titre requis")
                     col_btn1, col_btn2, col_btn3 = st.columns(3)
                     with col_btn1:
