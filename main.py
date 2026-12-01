@@ -1981,10 +1981,15 @@ if "📋 Devis" in tab_map:
                 with col_btn1:
                     if 'pdf_devis_ind' in st.session_state and st.session_state.pdf_devis_ind and peut_dl_ind:
                         st.download_button("📥 Télécharger PDF", data=st.session_state.pdf_devis_ind, file_name=f"{st.session_state.num_devis_ind}.pdf", mime="application/pdf", key="dl_devis_ind_1", width="stretch")
-                with col_btn2:
-                    if st.button("🔄 Nouveau devis Industriel", key="reset_devis_ind_1"): st.session_state.devis_sections_ind = []
-                    if 'pdf_devis_ind' in st.session_state: del st.session_state.pdf_devis_ind; st.rerun()
-            tab_idx += 1
+                                with col_btn2:
+                    if st.button("🔄 Nouveau devis Industriel", key="reset_devis_ind_1"):
+                        st.session_state.devis_sections_ind = []
+                        if 'pdf_devis_ind' in st.session_state:
+                            del st.session_state.pdf_devis_ind
+                        st.rerun()
+                    
+                    
+            
 
         # ===== 2. ONGLET BATIMENT =====
         if peut_voir_bat:
