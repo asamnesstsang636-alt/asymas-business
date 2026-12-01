@@ -2039,7 +2039,7 @@ if "📋 Devis" in tab_map:
                             try:
                                 data_devis = {"numero": numero_devis, "type": "Bâtiment", "client": client_devis_bat, "telephone": tel_client_devis_bat, "titre": st.session_state.devis_bat_titre, "parcelle": parcelle_devis_bat, "localisation": localisation_devis_bat, "sections": st.session_state.devis_bat_sections, "main_oeuvre": st.session_state.devis_bat_main_oeuvre, "total": cout_total_bat, "devise": devise_devis_bat, "created_by": st.session_state.user_name, "created_at": datetime.now().isoformat()}
                                 supabase.table('devis').insert(data_devis).execute(); st.success(f"✅ Devis enregistré : {numero_devis}")
-                            except Exception as e: st.error("Erreur enregistrement"); st.code(repr(e)); st.stop()
+                            except Exception as e: st.warning(f"Supabase a échoué, mais PDF continue: {e}")
                             pdf_bytes = generer_pdf_devis_consulting(numero_devis, "Bâtiment", client_devis_bat, st.session_state.devis_bat_titre, parcelle_devis_bat, localisation_devis_bat, st.session_state.devis_bat_sections, devise_devis_bat, tel_client_devis_bat, st.session_state.devis_bat_main_oeuvre, ing_nom_bat, ing_tel_bat)
                             st.session_state.pdf_devis_bat = pdf_bytes; st.session_state.num_devis_bat = numero_devis; st.rerun()
                         else: st.error("Client et Titre requis")
