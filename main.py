@@ -2058,7 +2058,7 @@ if "📋 Devis" in tab_map:
                             pdf_b64 = base64.b64encode(st.session_state.pdf_devis_bat).decode()
                             st.components.v1.html(f"""<button onclick="printPDF_bat()" style="width:100%; padding:10px; background:#00ff41; color:black; font-weight:bold; border:none; border-radius:5px; cursor:pointer;">🖨️ IMPRIMER LE DEVIS</button><script>function printPDF_bat(){{const pdfData='data:application/pdf;base64,{pdf_b64}';const win=window.open('','_blank');win.document.write('<iframe src="'+pdfData+'" width="100%" height="100%" style="border:none;"></iframe>');win.document.close();setTimeout(()=>{{win.print();}},1000);}}</script>""", height=60)
                     with col_btn2:
-                    if st.button("🔄 Nouveau devis Industriel", key="reset_devis_ind_1"):
+                        if st.button("🔄 Nouveau devis Industriel", key="reset_devis_ind_1"):
                         st.session_state.devis_sections_ind = []; st.session_state.pop('pdf_devis_ind', None); st.rerun()
 
         # ===== 3. ONGLET FACTURE TRAVAUX BATIMENT =====
